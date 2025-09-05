@@ -1,0 +1,13 @@
+{% extends 'vehicles/base.html' %}
+
+{% block title %}Logged Out{% endblock %}
+
+{% block content %}
+    <h1>Logout</h1>
+    <p>Are you sure you want to log out?</p>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Yes, Log Out</button>
+    </form>
+    <a href="{% url 'vehicle_list' %}">Cancel and Return to Vehicle List</a>
+{% endblock %}

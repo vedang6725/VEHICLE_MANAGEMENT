@@ -1,0 +1,30 @@
+{% extends "vehicles/base.html" %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="card shadow-lg p-4 rounded-4" style="max-width: 400px; width: 100%;">
+    <h2 class="text-center mb-4">Login</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      
+      <div class="mb-3">
+        <label for="id_username" class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" id="id_username" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="id_password" class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" id="id_password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 mt-3">Login</button>
+    </form>
+
+    <div class="text-center mt-3">
+      <a href="{% url 'register' %}" class="text-decoration-none">
+        Don’t have an account? <b>Register</b>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
